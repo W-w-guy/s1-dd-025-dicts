@@ -1,0 +1,22 @@
+== ENV ==
+Python 3.11.7 | Windows | 10
+== SHA256SUMS after unzip ==
+21/21 OK
+== GEN ==
+rc=0
+== SHA256SUMS after re-running gen (idempotency) ==
+21/21 OK
+== VERIFY ==
+SUMMARY 16/16 PASS
+rc=0
+== MUTATE (6 处改坏数据源) ==
+[OK] 原件必须全绿 rc=0
+MUTATION PASS（6/6 被抓到）
+rc=0
+== INJECT (11 处改坏交付物) ==
+[PASS] 交付树全程只读（sha256 未变）
+INJECT PASS（抓到 11/11，未抓 0，失效 0）
+rc=0
+== PII ==
+scanned=22 hits=0
+== DONE ==

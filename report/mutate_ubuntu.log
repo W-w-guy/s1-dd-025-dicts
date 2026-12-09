@@ -1,0 +1,8 @@
+[OK] 原件必须全绿 rc=0
+[ OK ] M1 融资阶段少一项（8 → 7） -> 被抓到 ['SUMMARY 12/16 PASS']
+[ OK ] M2 发展阶段同时出现两个「增长期」（项数不变、名称重复） -> 被抓到 ['SUMMARY 15/16 PASS']
+[ OK ] M3 编码前缀写错（企业规模用 SG 而不是 SC） -> 被抓到 ['SUMMARY 14/16 PASS']
+[ OK ] M4 编码序号不再从 01 连续（改成 %d 从 0 起） -> 被抓到 ['SUMMARY 15/16 PASS']
+[ OK ] M5 判定口径被清空（rule 写空串） -> 被抓到 ['SUMMARY 11/16 PASS']
+[ OK ] M6 sort 与序号不一致（sort 恒为 1） -> 被抓到 ['SUMMARY 13/16 PASS']
+MUTATION PASS（6/6 被抓到）

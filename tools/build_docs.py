@@ -67,8 +67,11 @@ def provenance(scanned, hits):
         ("种子", "不适用（无随机数生成器）"),
         ("重跑命令", "`python tools/gen.py`"),
         ("产出规模", SPEC["scale"]),
-        ("PII 扫描", "`python tools/pii_scan.py` → `scanned=%d hits=%d`（手机号 / 邮箱 / 身份证 / 银行卡四类正则）"
-         % (scanned, hits)),
+        # ★ scanned 数会随 report/ 下日志文件数漂移（日志本身也被扫），它是运行读数、不是契约；
+        #   把它写进被校验和覆盖的文档会让「补一份日志 → 校验和 FAILED」。故只写判据 hits。
+        ("PII 扫描", "`python tools/pii_scan.py` → **hits=%d**（手机号 / 邮箱 / 身份证 / 银行卡四类正则；"
+                    "扫描文件数随 report/ 下的运行日志增减而变化，故不作契约，判据只看命中数为 0）"
+         % hits),
         ("xlsx 与校验和", "xlsx 是 zip 容器（内部条目带本地时间与 create_system），同一台机器连跑两次字节都不同，"
                           "故**不列入 SHA256SUMS**；跨平台与跨运行比对的是单元格值（check_ac.py 的 V14 逐格比对）"),
     ]

@@ -13,7 +13,7 @@
 | 种子 | 不适用（无随机数生成器） |
 | 重跑命令 | `python tools/gen.py` |
 | 产出规模 | 三组字典共 18 项（5/5/8）；JSON 18 条记录 × 4 字段；xlsx 3 个工作表 × 19 行 × 4 列；Markdown 18 行表格；16 条自检断言 |
-| PII 扫描 | `python tools/pii_scan.py` → `scanned=21 hits=0`（手机号 / 邮箱 / 身份证 / 银行卡四类正则） |
+| PII 扫描 | `python tools/pii_scan.py` → **hits=0**（手机号 / 邮箱 / 身份证 / 银行卡四类正则；扫描文件数随 report/ 下的运行日志增减而变化，故不作契约，判据只看命中数为 0） |
 | xlsx 与校验和 | xlsx 是 zip 容器（内部条目带本地时间与 create_system），同一台机器连跑两次字节都不同，故**不列入 SHA256SUMS**；跨平台与跨运行比对的是单元格值（check_ac.py 的 V14 逐格比对） |
 
 ## 虚构声明

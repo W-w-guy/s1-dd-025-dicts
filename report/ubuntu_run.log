@@ -1,0 +1,24 @@
+== ENV ==
+Python 3.12.3
+Linux 7.0.0-38-generic
+== SHA256SUMS after unzip ==
+21/21 OK
+== GEN ==
+rc=0
+[GEN] 三组项数 5/5/8，合计 18 项，编码 SC-01 … FN-08
+== SHA256SUMS after re-running gen (idempotency) ==
+21/21 OK
+== VERIFY ==
+rc=0
+SUMMARY 16/16 PASS
+== MUTATE (6 处改坏数据源) ==
+rc=0
+[OK] 原件必须全绿 rc=0
+MUTATION PASS（6/6 被抓到）
+== INJECT (11 处改坏交付物) ==
+rc=0
+[PASS] 交付树全程只读（sha256 未变）
+INJECT PASS（抓到 11/11，未抓 0，失效 0）
+== PII ==
+scanned=21 hits=0
+== DONE ==
