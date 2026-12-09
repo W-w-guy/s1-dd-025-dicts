@@ -14,10 +14,11 @@
 
 | 项 | Windows | Ubuntu | 判据 |
 | --- | --- | --- | --- |
-| SHA256SUMS 逐条复核 | 21/21 OK | 21/21 OK | 全 OK，0 条 FAILED |
+| SHA256SUMS 逐条复核 | 23/23 OK | 23/23 OK | 全 OK，0 条 FAILED |
 | `tools/gen.py` | rc=0 | rc=0 | 退出码 0 |
-| **gen 重跑后校验和** | **21/21 OK** | **21/21 OK** | **幂等：重跑生成器不改字节** |
+| **gen 重跑后校验和** | **23/23 OK** | **23/23 OK** | **幂等：重跑生成器不改字节** |
 | `tools/verify.py` | 16/16 PASS | 16/16 PASS | 逐条 AC 断言全绿 |
+| `pytest tests` | 17 passed | 17 passed | 标准 pytest 入口，用例数相同 |
 | `tools/mutate.py` | 6/6 被抓到 | 6/6 被抓到 | 改坏数据源 6 处，每处必须变红 |
 | `tools/inject.py` | 11/11 被抓到 | 11/11 被抓到 | 改坏已生成产物 11 处，每处必须变红 |
 | 注入后交付树只读 | sha256 未变 | sha256 未变 | 注入只在临时副本里做 |
@@ -29,9 +30,9 @@
 跨平台 zip sha256 必然不同，拿它判「两边一致」是 100% 假阴性。
 
 实际做法是两侧各跑一遍 `sha256sum -c`（等价于 `kitlib/pack.py::verify_sums`），
-比的是**包内每个文件的 sha256 记录值与实际值是否全部对上**。这一项两侧都是 21/21 OK。
+比的是**包内每个文件的 sha256 记录值与实际值是否全部对上**。这一项两侧都是 23/23 OK。
 
-另有一条比 zip 字节更硬的证据：**重跑 `tools/gen.py` 之后校验和仍然 21/21 OK**，
+另有一条比 zip 字节更硬的证据：**重跑 `tools/gen.py` 之后校验和仍然 23/23 OK**，
 说明生成器是幂等的、产物字节由代码决定，而不是靠「打包一次就固定」。
 
 ## 已知的平台差异（都不影响结论）
@@ -50,6 +51,7 @@
 ```
 python tools/gen.py            # 由 pkg/dicts.py 重出 JSON / xlsx / Markdown
 python tools/verify.py         # 16 条 AC 断言
+python -m pytest tests -v      # 17 个 pytest 用例
 python tools/mutate.py         # 改坏数据源 6 处
 python tools/inject.py         # 改坏已生成产物 11 处
 python tools/make_zip.py       # 打包 + SHA256SUMS

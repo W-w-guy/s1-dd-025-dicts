@@ -89,6 +89,7 @@ def readme(n_pass, n_mut, n_inj, side_note=""):
          "## 一条命令复跑", "", "```",
          "python tools/gen.py             # 由 pkg/dicts.py 重出 JSON / xlsx / Markdown 三份交付物",
          "python tools/verify.py          # 逐条断言 AC（%d 条），任何一条失败即非零退出" % n_pass,
+         "python -m pytest tests -v       # 同一批结论的标准 pytest 入口（17 个用例）",
          "python tools/mutate.py          # 变异测试：改坏数据源 %d 处，每处都必须让 verify 变红" % n_mut,
          "python tools/inject.py          # 交付物注入：改坏已生成的产物 %d 处，每处都必须让 verify 变红" % n_inj,
          "python tools/build_docs.py      # 由实跑结果重生成 README / DATA_PROVENANCE / ACCEPTANCE",
@@ -100,7 +101,8 @@ def readme(n_pass, n_mut, n_inj, side_note=""):
           "| `tools/mutate.py` | 变异测试：改坏 `pkg/dicts.py` 规则 %d 处 |" % n_mut,
           "| `tools/inject.py` | 交付物注入：改坏 `data/` 产物 %d 处 |" % n_inj,
           "| `tools/build_docs.py` | 本文档与 ACCEPTANCE / DATA_PROVENANCE 的生成器 |",
-          "| `tools/make_zip.py` | 打包 + 写 SHA256SUMS（xlsx 进包但不入校验和） |", "",
+          "| `tools/make_zip.py` | 打包 + 写 SHA256SUMS（xlsx 进包但不入校验和） |",
+          "| `tests/test_dicts.py` | 标准 pytest 入口：17 个用例，从磁盘读产物比对硬编码期望 |", "",
           "## 验收标准与断言对照", "", "| AC | 原文 | 断言 |", "| --- | --- | --- |"]
     for cid, src, _how, _cmd in SPEC["acs"]:
         L.append("| %s | %s | 见 ACCEPTANCE.md 中该条下的逐行输出 |" % (cid, src))

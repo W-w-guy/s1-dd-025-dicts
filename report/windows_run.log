@@ -1,13 +1,17 @@
 == ENV ==
 Python 3.11.7 | Windows | 10
 == SHA256SUMS after unzip ==
-21/21 OK
+23/23 OK
 == GEN ==
 rc=0
 == SHA256SUMS after re-running gen (idempotency) ==
-21/21 OK
+23/23 OK
 == VERIFY ==
 SUMMARY 16/16 PASS
+rc=0
+== PYTEST ==
+17 PASSED
+============================= 17 passed in 0.95s ==============================
 rc=0
 == MUTATE (6 处改坏数据源) ==
 [OK] 原件必须全绿 rc=0
@@ -18,5 +22,5 @@ rc=0
 INJECT PASS（抓到 11/11，未抓 0，失效 0）
 rc=0
 == PII ==
-scanned=22 hits=0
+scanned=25 hits=0
 == DONE ==

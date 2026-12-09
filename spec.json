@@ -104,5 +104,8 @@
    "JSON 可解析且编码唯一——真跑 json.load 断言顶层 dicts 三组、合计 18 项；18 个编码 set 长度等于总数，另塞一个重复编码作反证；编码前缀 SC-/ST-/FN-、序号从 01 连续、sort 与序号一致；Markdown 内联表四列与 JSON 逐行相同，数据文件不含手机号/邮箱/身份证与客户名称。",
    "python tools/verify.py"
   ]
+ ],
+ "sums_skip_prefix": [
+  "report/"
  ]
 }
